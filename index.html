@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student List</title>
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #a7a8e9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+        
+
+      width: 100%;
+      border-collapse: 1px solid #130505;
+      margin-top: 20px;
+      color: #24a4a8;
+      background-color: azure;
+      
+      
+    }
+    th
+    {
+        padding: 12px;
+        border-bottom: 2px solid #0c0b0b;
+        text-align: left;
+        color: white;
+    }
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #0c0b0b;
+    }
+    th {
+      background-color: #191b9c;
+      font-weight: bold;
+    }
+    tr:hover {
+      background-color: #47d60e;
+    }
+    th:hover{
+        border-left: unset;
+        color: rgb(169, 209, 24);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Students and Their Marks</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Mark</th>
+        <th>status</th>
+      </tr>
+    </thead>
+    <tbody id="studentTableBody">
+      <!--  JavaScript -->
+    </tbody>
+  </table>
+  <div id="summary" style="margin-top:20px; font-weight:bold;">
+  <p>Passed: <span id="passedCount">0</span></p>
+  <p>Failed: <span id="failedCount">0</span></p>
+</div>
+
+ <script>
+  // original data
+  let students = ["George", "Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Hannah", "Ivy"];
+  let marks    = [50, 65, 78, 8, 90, 45, 88, 76, 95, 60];
+
+
+
+
+let row
+
+
+
+
+
+
+
+
+
+  const _ = (id) => document.getElementById(id);
+
+  let tableRows = "";
+  let passCount = 0;
+  let failCount = 0;
+
+  students.forEach(function(student, index) {
+    let mark = marks[index];
+    let status = mark >= 50 ? "Pass" : "Fail";
+
+    if (mark >= 50) {
+      passCount++;
+    } else {
+      failCount++;
+    }
+
+    tableRows += `
+      <tr>
+        <td>${student}</td>
+        <td>${mark}</td>
+        <td style="color:${mark >= 50 ? 'green' : 'red'}; font-weight:bold;">
+          ${status}
+        </td>
+      </tr>
+    `;
+  });
+
+  _("studentTableBody").innerHTML = tableRows;
+  _("passedCount").textContent = passCount;
+  _("failedCount").textContent = failCount;
+</script>
+
+</body>
+</html>
